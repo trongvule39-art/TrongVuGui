@@ -1,0 +1,35 @@
+--[[
+    [SCRIPT STRING REPLACEMENT BYPASS]
+    
+"TrongVuGui"
+Cơ chế: Ghi đè chuỗi trong bộ nhớ Client trước khi biên dịch (Execute)
+--]]
+
+local HttpService = game:GetService("HttpService")
+local targetUrl = "https://raw.githubusercontent.com/MiRw3b/c00lgui-v3rx/main/c00lguiv3rx.lua"
+
+local success, sourceCode = pcall(function()
+    return game:HttpGet(targetUrl)
+end)
+
+if success and sourceCode then
+    -- Tiến hành tìm kiếm và thay thế tất cả các biến thể chữ sang tên của bạn
+    local modifiedCode = sourceCode
+    modifiedCode = string.gsub(modifiedCode, "c00lgui Reborn Rc7 by v3rx", "TrongVuGui")
+    modifiedCode = string.gsub(modifiedCode, "c00lgui Reborn Rc7", "TrongVuGui")
+    modifiedCode = string.gsub(modifiedCode, "c00lgui v3rx", "TrongVuGui")
+
+    -- Thực thi đoạn code đã được sửa đổi tên thành công
+    local runScript, err = loadstring(modifiedCode)
+    if runScript then
+        runScript()
+        warn("--> [TrongVu Hub] Đã nạp script và đổi tên thành 'TrongVuGui' thành công! <--")
+    else
+        warn("Lỗi khi biên dịch script đã chỉnh sửa: ", err)
+        -- Nếu lỗi, chạy lại bản gốc để chống treo menu
+        loadstring(game:HttpGet(targetUrl))()
+    end
+else
+    warn("Không thể tải dữ liệu từ link GitHub gốc, hệ thống đang tự nạp lại...")
+    loadstring(game:HttpGet(targetUrl))()
+end
